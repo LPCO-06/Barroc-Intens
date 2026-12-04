@@ -1,32 +1,85 @@
 <x-layouts.main>
-    <section class="py-12">
-        <div class="container mx-auto px-4">
-            <h1 class="text-3xl font-bold text-center mb-8">Contact</h1>
-            <p class="text-center mb-4">Heeft u vragen of opmerkingen? Neem contact met ons op!</p>
-            <div class="max-w-md mx-auto">
-                <form action="#" method="POST" class="space-y-4">
-                    <div>
-                        <label for="name" class="block text-sm font-medium text-gray-700">Naam</label>
-                        <input type="text" id="name" name="name" required
-                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+    <section class="px-4 py-12 text-[#212121] sm:px-6 sm:py-16 lg:px-8">
+        <div class="mx-auto max-w-6xl">
+            <header class="mb-10 border-l-4 border-[#ffd700] pl-5 sm:mb-12">
+                <p class="font-roboto text-xs font-bold uppercase tracking-[0.2em] text-[#625b4b]">Barroc Intens</p>
+                <h1 class="mt-2 text-4xl font-extrabold uppercase leading-none sm:text-5xl">Contact met Barroc Intens</h1>
+                <p class="mt-4 max-w-2xl font-roboto text-base leading-relaxed text-[#514d46] sm:text-lg">
+                    Heeft u een vraag of opmerking? We helpen u graag verder.
+                </p>
+            </header>
+
+            <div class="grid gap-8 md:grid-cols-2 md:items-start lg:gap-12">
+                <section class="py-2">
+                    <h2 class="text-2xl font-bold uppercase leading-tight sm:text-3xl">Neem contact op</h2>
+                    <p class="mt-3 max-w-md font-roboto text-sm leading-relaxed text-[#625b4b] sm:text-base">
+                        Stuur ons een e-mail. Ons team neemt zo snel mogelijk contact met u op.
+                    </p>
+
+                    <div class="mt-7 grid gap-4">
+                        <a
+                            href="mailto:info@barroc-intens.nl"
+                            class="rounded-2xl border border-[#212121]/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd700]"
+                        >
+                            <span class="font-roboto text-xs font-bold uppercase tracking-[0.15em] text-[#625b4b]">E-mail</span>
+                            <span class="mt-1 block text-xl font-bold">info@barroc-intens.nl</span>
+                        </a>
+
+                        <div class="rounded-2xl border border-[#212121]/10 bg-white p-5 shadow-sm">
+                            <span class="font-roboto text-xs font-bold uppercase tracking-[0.15em] text-[#625b4b]">Locatie</span>
+                            <span class="mt-1 block text-xl font-bold">Breda, Nederland</span>
+                        </div>
                     </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700">E-mail</label>
-                        <input type="email" id="email" name="email" required
-                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                    </div>
-                    <div>
-                        <label for="message" class="block text-sm font-medium text-gray-700">Bericht</label>
-                        <textarea id="message" name="message" rows="4" required
-                            class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
-                    </div>
-                    <div>
-                        <button type="submit"
-                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-offset-2 focus:ring-indigo-500">
-                            Verstuur
+                </section>
+
+                <section class="rounded-2xl border border-[#212121]/10 bg-white p-6 shadow-sm sm:p-8">
+                    <h2 class="text-2xl font-bold uppercase leading-tight sm:text-3xl">Stuur ons een bericht</h2>
+
+                    <form action="#" method="POST" class="mt-6 grid gap-5">
+                        @csrf
+                        <div>
+                            <label for="name" class="font-roboto text-sm font-semibold text-[#212121]">Naam</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                autocomplete="name"
+                                required
+                                class="mt-2 block w-full rounded-lg border border-[#212121]/20 bg-[#fdfcf9] px-4 py-3 font-roboto text-sm text-[#212121] placeholder:text-[#625b4b]/70 focus:border-[#212121] focus:outline-none focus:ring-2 focus:ring-[#ffd700]"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="email" class="font-roboto text-sm font-semibold text-[#212121]">E-mail</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                autocomplete="email"
+                                required
+                                class="mt-2 block w-full rounded-lg border border-[#212121]/20 bg-[#fdfcf9] px-4 py-3 font-roboto text-sm text-[#212121] placeholder:text-[#625b4b]/70 focus:border-[#212121] focus:outline-none focus:ring-2 focus:ring-[#ffd700]"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="message" class="font-roboto text-sm font-semibold text-[#212121]">Bericht</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                required
+                                class="mt-2 block w-full resize-y rounded-lg border border-[#212121]/20 bg-[#fdfcf9] px-4 py-3 font-roboto text-sm text-[#212121] placeholder:text-[#625b4b]/70 focus:border-[#212121] focus:outline-none focus:ring-2 focus:ring-[#ffd700]"
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="inline-flex w-full items-center justify-center rounded-full bg-[#ffd700] px-6 py-3 font-roboto text-sm font-bold text-[#212121] transition-colors hover:bg-[#e6c200] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#212121] sm:w-auto"
+                        >
+                            Verstuur bericht
                         </button>
-                    </div>
-                </form>
+                    </form>
+                </section>
             </div>
         </div>
     </section>
