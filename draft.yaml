@@ -1,5 +1,202 @@
 models:
-  # ...
+  User:
+    name: string
+    email: string unique
+    password: string
+    phone_number: string nullable
+    role: enum:Admin,HoofdMaintenance,Maintenance,Inkoop,Finance,Sales,Hoofdplanner
+    branch: string nullable
+    is_active: boolean default:true
+    relationships:
+      hasMany: Company, IntakeNote, Quote, WorkOrder, PlannerSchedule
 
-controllers:
-  # ...
+  Company:
+    name: string
+    address: string
+    postal_code: string
+    city: string
+    phone_number: string nullable
+    email: string nullable
+    employee_count: integer nullable
+    contact_person: string nullable
+    created_by: id foreign:users.id
+    relationships:
+      belongsTo: User:created_by
+      hasMany: IntakeNote, Quote, Invoice, MaintenanceRequest
+
+  CoffeeMachine:
+    name: string
+    description: text nullable
+    specifications: text nullable
+    price: decimal:10,2
+    is_available: boolean default:true
+    is_top_selling: boolean default:false
+    is_new: boolean default:false
+    relationships:
+      hasMany: IntakeNote, QuoteItem, MaintenanceRequest, ContactInquiry
+
+  CoffeeBean:
+    name: string
+    roast_level: string
+    flavor_notes: string nullable
+    price_per_kg: decimal:8,2
+    is_available: boolean default:true
+    relationships:
+      hasMany: IntakeNote, QuoteItem
+
+  Material:
+    name: string
+    sku: string unique
+    unit: string
+    stock_quantity: integer default:0
+    min_stock_level: integer default:0
+    relationships:
+      hasMany: WorkOrderRequiredMaterial, PurchaseOrderItem
+
+  PurchaseOrder:
+    order_number: string unique
+    supplier_name: string
+    ordered_by: id foreign:users.id
+    status: enum:concept,besteld,deels_ontvangen,ontvangen,geannuleerd default:concept
+    ordered_at: datetime nullable
+    expected_delivery_date: date nullable
+    received_at: datetime nullable
+    notes: text nullable
+    relationships:
+      belongsTo: User:ordered_by
+      hasMany: PurchaseOrderItem
+
+  PurchaseOrderItem:
+    purchase_order_id: id foreign
+    material_id: id foreign
+    quantity_ordered: integer
+    quantity_received: integer default:0
+    unit_price: decimal:10,2 nullable
+    relationships:
+      belongsTo: PurchaseOrder, Material
+
+  IntakeNote:
+    company_id: id foreign
+    sales_user_id: id foreign:users
+    employee_count: integer nullable
+    cups_per_day: integer nullable
+    desired_machine_count: integer default:1
+    recommended_machine_id: id foreign:coffee_machines nullable
+    preferred_bean_id: id foreign:coffee_beans nullable
+    wants_maintenance_contract: boolean default:false
+    maintenance_frequency: string nullable
+    notes: text nullable
+    relationships:
+      belongsTo: Company, User:sales_user_id, CoffeeMachine:recommended_machine_id, CoffeeBean:preferred_bean_id
+      hasOne: Quote
+
+  Quote:
+    company_id: id foreign
+    intake_id: id foreign:intake_notes nullable
+    created_by: id foreign:users.id
+    status: enum:concept,te_beoordelen,goedgekeurd,afgekeurd default:concept
+    contract_duration_months: integer default:12
+    signed_digitally: boolean default:false
+    signed_at: datetime nullable
+    sent_at: datetime nullable
+    relationships:
+      belongsTo: Company, IntakeNote:intake_id, User:created_by
+      hasMany: QuoteItem, Invoice
+
+  QuoteItem:
+    quote_id: id foreign
+    machine_id: id foreign:coffee_machines nullable
+    bean_id: id foreign:coffee_beans nullable
+    description: string
+    quantity: integer default:1
+    unit_price: decimal:10,2
+    relationships:
+      belongsTo: Quote, CoffeeMachine:machine_id, CoffeeBean:bean_id
+
+  Invoice:
+    quote_id: id foreign nullable
+    company_id: id foreign
+    invoice_number: string unique
+    amount: decimal:10,2
+    status: enum:concept,verzonden,betaald,herinnering,deurwaarder default:concept
+    due_date: date
+    paid_at: datetime nullable
+    sent_at: datetime nullable
+    relationships:
+      belongsTo: Quote, Company
+
+  MaintenanceRequest:
+    company_id: id foreign
+    machine_id: id foreign:coffee_machines nullable
+    request_type: enum:storing,herhaaldelijk_checkup,levering_apparaat,voorraad_op
+    department_location: string nullable
+    responsible_person: string nullable
+    priority: integer default:2
+    status: enum:nieuw,aanpak_ready,ingepland,afgerond default:nieuw
+    description: text nullable
+    relationships:
+      belongsTo: Company, CoffeeMachine:machine_id
+      hasMany: WorkOrder
+
+  WorkOrder:
+    request_id: id foreign:maintenance_requests
+    lead_user_id: id foreign:users
+    scheduled_date: date nullable
+    scheduled_time: time nullable
+    delivery_device_count: integer default:0
+    is_delivered: boolean default:false
+    is_completed: boolean default:false
+    notes: text nullable
+    completed_at: datetime nullable
+    relationships:
+      belongsTo: MaintenanceRequest:request_id, User:lead_user_id
+      hasMany: WorkOrderAssignee, WorkOrderRequiredMaterial, PlannerSchedule
+
+  WorkOrderAssignee:
+    work_order_id: id foreign
+    user_id: id foreign
+    relationships:
+      belongsTo: WorkOrder, User
+
+  WorkOrderRequiredMaterial:
+    work_order_id: id foreign
+    material_id: id foreign
+    required_quantity: integer
+    used_quantity: integer default:0
+    relationships:
+      belongsTo: WorkOrder, Material
+
+  PlannerSchedule:
+    user_id: id foreign
+    work_order_id: id foreign nullable
+    schedule_date: date
+    start_time: time
+    end_time: time
+    maintenance_method: string nullable
+    schedule_type: enum:taak,beschikbaarheid,werkdag_aanpassing,vakantie default:taak
+    approval_status: enum:goedgekeurd,in_behandeling,afgekeurd default:in_behandeling
+    approved_by: id foreign:users.id nullable
+    relationships:
+      belongsTo: User, WorkOrder, User:approved_by
+
+  ContactInquiry:
+    company_name: string
+    contact_name: string
+    email: string
+    phone_number: string nullable
+    interested_machine_id: id foreign:coffee_machines nullable
+    message: text
+    confirmation_sent: boolean default:false
+    relationships:
+      belongsTo: CoffeeMachine:interested_machine_id
+
+  Notification:
+    user_id: id foreign
+    type: string
+    title: string
+    message: text
+    related_type: string nullable
+    related_id: unsignedBigInteger nullable
+    read_at: datetime nullable
+    relationships:
+      belongsTo: User

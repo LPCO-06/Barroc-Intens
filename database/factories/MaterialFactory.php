@@ -1,0 +1,22 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class MaterialFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     */
+    public function definition(): array
+    {
+        return [
+            'name' => fake()->name(),
+            'sku' => fake()->word(),
+            'unit' => fake()->word(),
+            'stock_quantity' => fake()->numberBetween(-10000, 10000),
+            'min_stock_level' => fake()->numberBetween(-10000, 10000),
+        ];
+    }
+}
