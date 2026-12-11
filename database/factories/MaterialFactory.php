@@ -12,11 +12,11 @@ class MaterialFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'sku' => fake()->word(),
+            'name' => fake()->words(2, true),
+            'sku' => fake()->words(3, true),
             'unit' => fake()->word(),
-            'stock_quantity' => fake()->numberBetween(-10000, 10000),
-            'min_stock_level' => fake()->numberBetween(-10000, 10000),
+            'stock_quantity' => fake()->numberBetween(-10000    , 10000),
+            'min_stock_level' => fake()->numberBetween(10, 10000),
         ];
     }
 }
