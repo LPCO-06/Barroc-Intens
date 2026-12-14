@@ -5,8 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     use HasFactory;
 
@@ -44,6 +46,7 @@ class User extends Authenticatable
         return [
             'id' => 'integer',
             'is_active' => 'boolean',
+            'password' => 'hashed',
         ];
     }
 
@@ -70,5 +73,10 @@ class User extends Authenticatable
     public function plannerSchedules(): HasMany
     {
         return $this->hasMany(PlannerSchedule::class);
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->role === 'Admin';
     }
 }
