@@ -13,13 +13,16 @@ return new class extends Migration
     {
         Schema::disableForeignKeyConstraints();
 
-        Schema::create('materials', function (Blueprint $table) {
+        Schema::create('quote_items', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('sku')->unique();
-            $table->string('unit');
-            $table->integer('stock_quantity')->default(0);
-            $table->integer('min_stock_level')->default(0);
+            $table->foreignId('quote_id')->constrained();
+            $table->foreignId('machine_id')->nullable()->constrained('coffee_machines');
+            $table->foreignId('bean_id')->nullable()->constrained('coffee_beans');
+            $table->string('description', 255);
+            $table->unsignedInteger('quantity')->default(1);
+            $table->decimal('unit_price', 10, 2);
+
+
             $table->timestamps();
         });
 
@@ -31,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('materials');
+        Schema::dropIfExists('quote_items');
     }
 };

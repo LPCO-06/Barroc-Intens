@@ -18,13 +18,16 @@ return new class extends Migration
             $table->foreignId('company_id')->constrained();
             $table->foreignId('intake_id')->nullable()->constrained('intake_notes');
             $table->foreignId('created_by')->constrained('users');
+            $table->foreignId('reviewed_by')->nullable()->constrained('users');
             $table->enum('status', ["concept","te_beoordelen","goedgekeurd","afgekeurd"])->default('concept');
-            $table->integer('contract_duration_months')->default(12);
+            $table->text('rejection_reason')->nullable();
+            $table->unsignedInteger('contract_duration_months')->default(12);
+            $table->decimal('total_amount', 10, 2)->default(0.00);
             $table->boolean('signed_digitally')->default(false);
             $table->dateTime('signed_at')->nullable();
             $table->dateTime('sent_at')->nullable();
-            $table->foreignId('intake_id_id');
-            $table->foreignId('created_by_id');
+
+
             $table->timestamps();
         });
 

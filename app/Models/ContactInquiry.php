@@ -23,7 +23,7 @@ class ContactInquiry extends Model
         'interested_machine_id',
         'message',
         'confirmation_sent',
-        'interested_machine_id_id',
+        'coffee_machine_id',
     ];
 
     /**
@@ -37,11 +37,11 @@ class ContactInquiry extends Model
             'id' => 'integer',
             'interested_machine_id' => 'integer',
             'confirmation_sent' => 'boolean',
-            'interested_machine_id_id' => 'integer',
+            'coffee_machine_id' => 'integer',
         ];
     }
 
-    public function interestedMachine(): BelongsTo
+    public function coffeeMachine(): BelongsTo
     {
         return $this->belongsTo(CoffeeMachine::class);
     }

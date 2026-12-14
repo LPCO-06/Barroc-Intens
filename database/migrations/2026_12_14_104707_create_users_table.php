@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+            $table->string('name', 100);
+            $table->string('email', 150)->unique();
             $table->string('password');
-            $table->string('phone_number')->nullable();
-            $table->enum('role', ["Admin","HoofdMaintenance","Maintenance","Inkoop","Finance","Sales","Hoofdplanner"]);
-            $table->string('branch')->nullable();
+            $table->string('phone_number', 20)->nullable();
+            $table->enum('role', ["admin","hoofd_maintenance","maintenance","inkoop","finance","sales","hoofdplanner"])->default('sales');
+            $table->string('branch', 100)->default('Breda');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

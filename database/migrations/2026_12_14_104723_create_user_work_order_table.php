@@ -13,14 +13,9 @@ return new class extends Migration
     {
         Schema::disableForeignKeyConstraints();
 
-        Schema::create('coffee_beans', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('roast_level');
-            $table->string('flavor_notes')->nullable();
-            $table->decimal('price_per_kg', 8, 2);
-            $table->boolean('is_available')->default(true);
-            $table->timestamps();
+        Schema::create('user_work_order', function (Blueprint $table) {
+            $table->foreignId('user_id');
+            $table->foreignId('work_order_id');
         });
 
         Schema::enableForeignKeyConstraints();
@@ -31,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('coffee_beans');
+        Schema::dropIfExists('user_work_order');
     }
 };

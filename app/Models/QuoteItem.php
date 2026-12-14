@@ -22,8 +22,8 @@ class QuoteItem extends Model
         'description',
         'quantity',
         'unit_price',
-        'machine_id_id',
-        'bean_id_id',
+        'coffee_machine_id',
+        'coffee_bean_id',
     ];
 
     /**
@@ -38,9 +38,10 @@ class QuoteItem extends Model
             'quote_id' => 'integer',
             'machine_id' => 'integer',
             'bean_id' => 'integer',
+            'quantity' => 'integer',
             'unit_price' => 'decimal:2',
-            'machine_id_id' => 'integer',
-            'bean_id_id' => 'integer',
+            'coffee_machine_id' => 'integer',
+            'coffee_bean_id' => 'integer',
         ];
     }
 
@@ -49,12 +50,12 @@ class QuoteItem extends Model
         return $this->belongsTo(Quote::class);
     }
 
-    public function machine(): BelongsTo
+    public function coffeeMachine(): BelongsTo
     {
         return $this->belongsTo(CoffeeMachine::class);
     }
 
-    public function bean(): BelongsTo
+    public function coffeeBean(): BelongsTo
     {
         return $this->belongsTo(CoffeeBean::class);
     }

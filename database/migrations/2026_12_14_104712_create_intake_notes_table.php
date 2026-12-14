@@ -17,17 +17,16 @@ return new class extends Migration
             $table->id();
             $table->foreignId('company_id')->constrained();
             $table->foreignId('sales_user_id')->constrained('users');
-            $table->integer('employee_count')->nullable();
-            $table->integer('cups_per_day')->nullable();
-            $table->integer('desired_machine_count')->default(1);
+            $table->unsignedInteger('cups_per_day')->default(0);
+            $table->unsignedInteger('desired_machine_count')->default(1);
             $table->foreignId('recommended_machine_id')->nullable()->constrained('coffee_machines');
             $table->foreignId('preferred_bean_id')->nullable()->constrained('coffee_beans');
             $table->boolean('wants_maintenance_contract')->default(false);
-            $table->string('maintenance_frequency')->nullable();
+            $table->string('maintenance_frequency', 50)->nullable();
             $table->text('notes')->nullable();
-            $table->foreignId('sales_user_id_id');
-            $table->foreignId('recommended_machine_id_id');
-            $table->foreignId('preferred_bean_id_id');
+
+
+
             $table->timestamps();
         });
 

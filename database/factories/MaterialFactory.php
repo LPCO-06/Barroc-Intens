@@ -6,17 +6,14 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class MaterialFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     */
     public function definition(): array
     {
         return [
             'name' => fake()->words(2, true),
-            'sku' => fake()->words(3, true),
-            'unit' => fake()->word(),
-            'stock_quantity' => fake()->numberBetween(-10000    , 10000),
-            'min_stock_level' => fake()->numberBetween(10, 10000),
+            'sku' => strtoupper(fake()->unique()->bothify('MAT-####-??')),
+            'unit' => fake()->randomElement(['stuks', 'liter', 'kg', 'pak']),
+            'stock_quantity' => fake()->numberBetween(5, 100),
+            'min_stock_level' => fake()->numberBetween(2, 15),
         ];
     }
 }

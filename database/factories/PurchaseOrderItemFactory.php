@@ -8,17 +8,16 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PurchaseOrderItemFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     */
     public function definition(): array
     {
+        $ordered = fake()->numberBetween(5, 50);
+
         return [
             'purchase_order_id' => PurchaseOrder::factory(),
             'material_id' => Material::factory(),
-            'quantity_ordered' => fake()->numberBetween(-10000, 10000),
-            'quantity_received' => fake()->numberBetween(-10000, 10000),
-            'unit_price' => fake()->randomFloat(2, 0, 99999999.99),
+            'quantity_ordered' => $ordered,
+            'quantity_received' => fake()->numberBetween(0, $ordered),
+            'unit_price' => fake()->randomFloat(2, 2, 150),
         ];
     }
 }

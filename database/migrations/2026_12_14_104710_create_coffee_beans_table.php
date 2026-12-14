@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::disableForeignKeyConstraints();
 
-        Schema::create('purchase_order_items', function (Blueprint $table) {
+        Schema::create('coffee_beans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('purchase_order_id')->constrained();
-            $table->foreignId('material_id')->constrained();
-            $table->integer('quantity_ordered');
-            $table->integer('quantity_received')->default(0);
-            $table->decimal('unit_price', 10, 2)->nullable();
+            $table->string('name', 120);
+            $table->enum('roast_level', ["light","medium","medium_dark","dark"])->default('medium');
+            $table->string('flavor_notes', 255);
+            $table->decimal('price_per_kg', 8, 2);
+            $table->boolean('is_available')->default(true);
             $table->timestamps();
         });
 
@@ -31,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('purchase_order_items');
+        Schema::dropIfExists('coffee_beans');
     }
 };

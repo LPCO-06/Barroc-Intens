@@ -13,12 +13,14 @@ return new class extends Migration
     {
         Schema::disableForeignKeyConstraints();
 
-        Schema::create('work_order_required_materials', function (Blueprint $table) {
+        Schema::create('materials', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('work_order_id')->constrained();
-            $table->foreignId('material_id')->constrained();
-            $table->integer('required_quantity');
-            $table->integer('used_quantity')->default(0);
+            $table->string('name', 120);
+            $table->string('sku', 20)->unique();
+            $table->enum('unit', ["stuks","kg","liter","set"])->default('stuks');
+            $table->boolean('is_consumable')->default(true);
+            $table->unsignedInteger('stock_quantity')->default(0);
+            $table->unsignedInteger('min_stock_level')->default(5);
             $table->timestamps();
         });
 
@@ -30,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('work_order_required_materials');
+        Schema::dropIfExists('materials');
     }
 };

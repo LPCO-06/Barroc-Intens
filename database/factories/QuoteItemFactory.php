@@ -9,20 +9,15 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class QuoteItemFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     */
     public function definition(): array
     {
         return [
             'quote_id' => Quote::factory(),
             'machine_id' => CoffeeMachine::factory(),
-            'bean_id' => CoffeeBean::factory(),
-            'description' => fake()->text(),
-            'quantity' => fake()->numberBetween(-10000, 10000),
-            'unit_price' => fake()->randomFloat(2, 0, 99999999.99),
-            'machine_id_id' => CoffeeMachine::factory(),
-            'bean_id_id' => CoffeeBean::factory(),
+            'bean_id' => null,
+            'description' => fake()->sentence(4),
+            'quantity' => fake()->numberBetween(1, 5),
+            'unit_price' => fake()->randomFloat(2, 20, 2500),
         ];
     }
 }

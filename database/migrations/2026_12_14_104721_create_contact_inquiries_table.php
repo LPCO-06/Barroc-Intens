@@ -15,14 +15,14 @@ return new class extends Migration
 
         Schema::create('contact_inquiries', function (Blueprint $table) {
             $table->id();
-            $table->string('company_name');
-            $table->string('contact_name');
-            $table->string('email');
-            $table->string('phone_number')->nullable();
+            $table->string('company_name', 150);
+            $table->string('contact_name', 100);
+            $table->string('email', 150);
+            $table->string('phone_number', 20)->nullable();
             $table->foreignId('interested_machine_id')->nullable()->constrained('coffee_machines');
             $table->text('message');
             $table->boolean('confirmation_sent')->default(false);
-            $table->foreignId('interested_machine_id_id');
+
             $table->timestamps();
         });
 
