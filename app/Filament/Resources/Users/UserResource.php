@@ -17,7 +17,7 @@ use Filament\Tables\Table;
 class UserResource extends Resource
 {
 
-    protected static ?string $navigationLabel = 'Admin Dashboard';
+    protected static ?string $navigationLabel = 'Users';
 
     protected static ?string $model = User::class;
 
