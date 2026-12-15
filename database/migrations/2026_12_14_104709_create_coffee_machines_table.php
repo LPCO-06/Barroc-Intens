@@ -15,9 +15,9 @@ return new class extends Migration
 
         Schema::create('coffee_machines', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->text('specifications')->nullable();
+            $table->string('name', 120);
+            $table->text('description');
+            $table->text('specifications');
             $table->decimal('price', 10, 2);
             $table->boolean('is_available')->default(true);
             $table->boolean('is_top_selling')->default(false);

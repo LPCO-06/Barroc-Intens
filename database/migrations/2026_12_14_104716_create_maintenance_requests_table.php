@@ -17,13 +17,13 @@ return new class extends Migration
             $table->id();
             $table->foreignId('company_id')->constrained();
             $table->foreignId('machine_id')->nullable()->constrained('coffee_machines');
-            $table->enum('request_type', ["storing","herhaaldelijk_checkup","levering_apparaat","voorraad_op"]);
-            $table->string('department_location')->nullable();
-            $table->string('responsible_person')->nullable();
-            $table->integer('priority')->default(2);
+            $table->enum('request_type', ["storing","herhaaldelijk_checkup","levering_apparaat","voorraad_op"])->default('storing');
+            $table->string('department_location', 100)->nullable();
+            $table->string('responsible_person', 100)->nullable();
+            $table->unsignedTinyInteger('priority')->default(2);
             $table->enum('status', ["nieuw","aanpak_ready","ingepland","afgerond"])->default('nieuw');
-            $table->text('description')->nullable();
-            $table->foreignId('machine_id_id');
+            $table->text('description');
+
             $table->timestamps();
         });
 

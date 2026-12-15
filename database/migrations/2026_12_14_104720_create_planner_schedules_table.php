@@ -20,11 +20,10 @@ return new class extends Migration
             $table->date('schedule_date');
             $table->time('start_time');
             $table->time('end_time');
-            $table->string('maintenance_method')->nullable();
+            $table->string('maintenance_method', 100)->nullable();
             $table->enum('schedule_type', ["taak","beschikbaarheid","werkdag_aanpassing","vakantie"])->default('taak');
-            $table->enum('approval_status', ["goedgekeurd","in_behandeling","afgekeurd"])->default('in_behandeling');
+            $table->enum('approval_status', ["goedgekeurd","in_behandeling","afgekeurd"])->default('goedgekeurd');
             $table->foreignId('approved_by')->nullable()->constrained('users');
-            $table->foreignId('approved_by_id');
             $table->timestamps();
         });
 

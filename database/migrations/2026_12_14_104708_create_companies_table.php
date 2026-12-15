@@ -15,16 +15,17 @@ return new class extends Migration
 
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('address');
-            $table->string('postal_code');
-            $table->string('city');
-            $table->string('phone_number')->nullable();
-            $table->string('email')->nullable();
-            $table->integer('employee_count')->nullable();
-            $table->string('contact_person')->nullable();
+            $table->string('name', 150);
+            $table->string('kvk_number', 8)->unique()->nullable();
+            $table->string('address', 150);
+            $table->string('postal_code', 7);
+            $table->string('city', 100);
+            $table->string('phone_number', 20);
+            $table->string('email', 150);
+            $table->unsignedInteger('employee_count')->default(1);
+            $table->string('contact_person', 100);
             $table->foreignId('created_by')->constrained('users');
-            $table->foreignId('created_by_id');
+
             $table->timestamps();
         });
 

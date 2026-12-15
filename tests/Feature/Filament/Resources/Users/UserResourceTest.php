@@ -33,6 +33,14 @@ it('forbids non-admins from user management pages', function () {
         ->assertForbidden();
 });
 
+it('allows non-admin users to access the dashboard', function () {
+    $employee = User::factory()->create(['role' => 'Sales']);
+
+    $this->actingAs($employee)
+        ->get(route('filament.admin.pages.dashboard'))
+        ->assertOk();
+});
+
 it('stores a newly created user password as a hash', function () {
     $admin = User::factory()->create(['role' => 'Admin']);
 

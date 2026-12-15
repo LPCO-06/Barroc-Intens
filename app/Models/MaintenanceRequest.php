@@ -25,7 +25,7 @@ class MaintenanceRequest extends Model
         'priority',
         'status',
         'description',
-        'machine_id_id',
+        'coffee_machine_id',
     ];
 
     /**
@@ -39,7 +39,8 @@ class MaintenanceRequest extends Model
             'id' => 'integer',
             'company_id' => 'integer',
             'machine_id' => 'integer',
-            'machine_id_id' => 'integer',
+            'priority' => 'integer',
+            'coffee_machine_id' => 'integer',
         ];
     }
 
@@ -48,7 +49,7 @@ class MaintenanceRequest extends Model
         return $this->belongsTo(Company::class);
     }
 
-    public function machine(): BelongsTo
+    public function coffeeMachine(): BelongsTo
     {
         return $this->belongsTo(CoffeeMachine::class);
     }

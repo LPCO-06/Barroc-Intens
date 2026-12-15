@@ -60,11 +60,6 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(IntakeNote::class);
     }
 
-    public function quotes(): HasMany
-    {
-        return $this->hasMany(Quote::class);
-    }
-
     public function workOrders(): HasMany
     {
         return $this->hasMany(WorkOrder::class);
@@ -73,6 +68,16 @@ class User extends Authenticatable implements FilamentUser
     public function plannerSchedules(): HasMany
     {
         return $this->hasMany(PlannerSchedule::class);
+    }
+
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class);
+    }
+
+    public function assignedWorkOrders(): BelongsToMany
+    {
+        return $this->belongsToMany(WorkOrder::class);
     }
 
     public function canAccessPanel(Panel $panel): bool

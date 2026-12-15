@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::disableForeignKeyConstraints();
 
-        Schema::create('quote_items', function (Blueprint $table) {
+        Schema::create('invoices', function (Blueprint $table) {
             $table->id();
             $table->foreignId('quote_id')->constrained();
-            $table->foreignId('machine_id')->nullable()->constrained('coffee_machines');
-            $table->foreignId('bean_id')->nullable()->constrained('coffee_beans');
-            $table->string('description');
-            $table->integer('quantity')->default(1);
-            $table->decimal('unit_price', 10, 2);
-            $table->foreignId('machine_id_id');
-            $table->foreignId('bean_id_id');
+            $table->foreignId('company_id')->constrained();
+            $table->string('invoice_number', 20)->unique();
+            $table->decimal('amount', 10, 2);
+            $table->enum('status', ["concept","verzonden","betaald","herinnering","deurwaarder"])->default('concept');
+            $table->date('due_date');
+            $table->dateTime('paid_at')->nullable();
+            $table->dateTime('sent_at')->nullable();
             $table->timestamps();
         });
 
@@ -34,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('quote_items');
+        Schema::dropIfExists('invoices');
     }
 };

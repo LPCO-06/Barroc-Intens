@@ -7,21 +7,17 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PurchaseOrderFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     */
     public function definition(): array
     {
         return [
-            'order_number' => fake()->word(),
-            'supplier_name' => fake()->word(),
+            'order_number' => strtoupper(fake()->unique()->bothify('PO-2026-####')),
+            'supplier_name' => fake()->company(),
             'ordered_by' => User::factory(),
-            'status' => fake()->randomElement(["concept","besteld","deels_ontvangen","ontvangen","geannuleerd"]),
-            'ordered_at' => fake()->dateTime(),
-            'expected_delivery_date' => fake()->date(),
-            'received_at' => fake()->dateTime(),
-            'notes' => fake()->text(),
-            'ordered_by_id' => User::factory(),
+            'status' => fake()->randomElement(['concept', 'besteld', 'deels_ontvangen', 'ontvangen', 'geannuleerd']),
+            'ordered_at' => fake()->dateTimeBetween('-2 months', 'now'),
+            'expected_delivery_date' => fake()->dateTimeBetween('now', '+1 month')->format('Y-m-d'),
+            'received_at' => null,
+            'notes' => fake()->optional()->sentence(),
         ];
     }
 }
