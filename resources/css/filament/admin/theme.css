@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap");
+@import "../../../../vendor/filament/filament/resources/css/theme.css";
+
+@source "../../../../app/Filament/**/*";
+@source "../../../../resources/views/filament/**/*";
+
+@font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/assets/fonts/BigShouldersDisplay-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/assets/fonts/BigShouldersDisplay-Medium.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/assets/fonts/BigShouldersDisplay-SemiBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/assets/fonts/BigShouldersDisplay-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/assets/fonts/BigShouldersDisplay-ExtraBold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/assets/fonts/BigShouldersDisplay-Black.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+}
+
+.fi-body {
+    background-color: #f5f3ed;
+    color: #212121;
+    font-family: "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+}
+
+.fi-main-ctn,
+.fi-main {
+    background-color: #f5f3ed;
+}
+
+.fi-header-heading {
+    color: #212121;
+    font-family: "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.fi-header-subheading,
+.fi-ta,
+.fi-fo-field-wrp,
+.fi-input-wrp,
+.fi-btn {
+    font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+.fi-section,
+.fi-ta-ctn {
+    border-radius: 1rem;
+    box-shadow: 0 0 0 1px rgb(33 33 33 / 10%), 0 1px 2px rgb(33 33 33 / 6%);
+}
+
+.fi-ta-ctn {
+    background-color: #fff;
+    color: #212121;
+}
+
+.fi-ta-header,
+.fi-ta-header-toolbar {
+    background-color: #eeece5;
+}
+
+.fi-ta-header-cell {
+    color: #212121;
+}
+
+.fi-ta-row {
+    background-color: #fff;
+}
+
+.fi-ta-row:hover {
+    background-color: #fdfcf9;
+}
+
+.fi-input-wrp {
+    background-color: #fdfcf9;
+    border-radius: 0.5rem;
+    color: #212121;
+}
+
+.fi-fo-field-label-content {
+    color: #212121;
+}
+
+.fi-input,
+.fi-select-input {
+    color: #212121;
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined) {
+    background-color: #ffd700;
+    border-radius: 9999px;
+    color: #212121;
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined):hover {
+    background-color: #e6c200;
+    color: #212121;
+}
+
+.fi-sidebar {
+    background-color: #212121;
+    color: #ffd700;
+}
+
+.fi-sidebar .fi-sidebar-group-label,
+.fi-sidebar .fi-sidebar-item-label {
+    font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+.fi-sidebar .fi-sidebar-group-label,
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-icon {
+    color: #ffd700;
+}
+
+.fi-sidebar .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-btn:focus-visible .fi-sidebar-item-label {
+    color: #e6c200;
+}
+
+.fi-sidebar .fi-sidebar-item-btn:hover {
+    background-color: #363636;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: #363636;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #ffd700;
+}
+
+.fi-topbar {
+    background-color: #212121;
+    color: #ffd700;
+}
+
+.fi-topbar .fi-topbar-item-label,
+.fi-topbar .fi-icon {
+    color: #ffd700;
+}
+
+.fi-topbar .fi-topbar-item-btn:hover {
+    background-color: #363636;
+}
