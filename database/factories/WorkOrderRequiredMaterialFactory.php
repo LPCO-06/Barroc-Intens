@@ -8,16 +8,15 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WorkOrderRequiredMaterialFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     */
     public function definition(): array
     {
+        $required = fake()->numberBetween(1, 10);
+
         return [
             'work_order_id' => WorkOrder::factory(),
             'material_id' => Material::factory(),
-            'required_quantity' => fake()->numberBetween(-10000, 10000),
-            'used_quantity' => fake()->numberBetween(-10000, 10000),
+            'required_quantity' => $required,
+            'used_quantity' => fake()->numberBetween(0, $required),
         ];
     }
 }

@@ -18,6 +18,7 @@ class Company extends Model
      */
     protected $fillable = [
         'name',
+        'kvk_number',
         'address',
         'postal_code',
         'city',
@@ -26,7 +27,7 @@ class Company extends Model
         'employee_count',
         'contact_person',
         'created_by',
-        'created_by_id',
+        'user_id',
     ];
 
     /**
@@ -38,12 +39,13 @@ class Company extends Model
     {
         return [
             'id' => 'integer',
+            'employee_count' => 'integer',
             'created_by' => 'integer',
-            'created_by_id' => 'integer',
+            'user_id' => 'integer',
         ];
     }
 
-    public function createdBy(): BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

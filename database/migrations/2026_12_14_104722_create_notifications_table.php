@@ -16,11 +16,9 @@ return new class extends Migration
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained();
-            $table->string('type');
-            $table->string('title');
+            $table->string('type', 50);
+            $table->string('title', 150);
             $table->text('message');
-            $table->string('related_type')->nullable();
-            $table->unsignedBigInteger('related_id')->nullable();
             $table->dateTime('read_at')->nullable();
             $table->timestamps();
         });

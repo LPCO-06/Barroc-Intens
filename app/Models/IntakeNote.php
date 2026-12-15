@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class IntakeNote extends Model
 {
@@ -19,7 +19,6 @@ class IntakeNote extends Model
     protected $fillable = [
         'company_id',
         'sales_user_id',
-        'employee_count',
         'cups_per_day',
         'desired_machine_count',
         'recommended_machine_id',
@@ -27,9 +26,9 @@ class IntakeNote extends Model
         'wants_maintenance_contract',
         'maintenance_frequency',
         'notes',
-        'sales_user_id_id',
-        'recommended_machine_id_id',
-        'preferred_bean_id_id',
+        'user_id',
+        'coffee_machine_id',
+        'coffee_bean_id',
     ];
 
     /**
@@ -43,12 +42,14 @@ class IntakeNote extends Model
             'id' => 'integer',
             'company_id' => 'integer',
             'sales_user_id' => 'integer',
+            'cups_per_day' => 'integer',
+            'desired_machine_count' => 'integer',
             'recommended_machine_id' => 'integer',
             'preferred_bean_id' => 'integer',
             'wants_maintenance_contract' => 'boolean',
-            'sales_user_id_id' => 'integer',
-            'recommended_machine_id_id' => 'integer',
-            'preferred_bean_id_id' => 'integer',
+            'user_id' => 'integer',
+            'coffee_machine_id' => 'integer',
+            'coffee_bean_id' => 'integer',
         ];
     }
 
@@ -57,17 +58,17 @@ class IntakeNote extends Model
         return $this->belongsTo(Company::class);
     }
 
-    public function salesUser(): BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function recommendedMachine(): BelongsTo
+    public function coffeeMachine(): BelongsTo
     {
         return $this->belongsTo(CoffeeMachine::class);
     }
 
-    public function preferredBean(): BelongsTo
+    public function coffeeBean(): BelongsTo
     {
         return $this->belongsTo(CoffeeBean::class);
     }
@@ -87,8 +88,8 @@ class IntakeNote extends Model
         return $this->belongsTo(CoffeeBean::class);
     }
 
-    public function quote(): HasOne
+    public function quotes(): HasMany
     {
-        return $this->hasOne(Quote::class);
+        return $this->hasMany(Quote::class);
     }
 }

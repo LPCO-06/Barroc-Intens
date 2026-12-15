@@ -20,8 +20,6 @@ class Notification extends Model
         'type',
         'title',
         'message',
-        'related_type',
-        'related_id',
         'read_at',
     ];
 
@@ -35,7 +33,6 @@ class Notification extends Model
         return [
             'id' => 'integer',
             'user_id' => 'integer',
-            'related_id' => 'integer',
             'read_at' => 'datetime',
         ];
     }

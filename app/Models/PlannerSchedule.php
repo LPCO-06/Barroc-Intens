@@ -25,7 +25,6 @@ class PlannerSchedule extends Model
         'schedule_type',
         'approval_status',
         'approved_by',
-        'approved_by_id',
     ];
 
     /**
@@ -41,7 +40,6 @@ class PlannerSchedule extends Model
             'work_order_id' => 'integer',
             'schedule_date' => 'date',
             'approved_by' => 'integer',
-            'approved_by_id' => 'integer',
         ];
     }
 
@@ -53,11 +51,6 @@ class PlannerSchedule extends Model
     public function workOrder(): BelongsTo
     {
         return $this->belongsTo(WorkOrder::class);
-    }
-
-    public function approvedBy(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
     }
 
     public function approvedBy(): BelongsTo

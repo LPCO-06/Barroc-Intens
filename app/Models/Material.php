@@ -19,6 +19,7 @@ class Material extends Model
         'name',
         'sku',
         'unit',
+        'is_consumable',
         'stock_quantity',
         'min_stock_level',
     ];
@@ -32,16 +33,14 @@ class Material extends Model
     {
         return [
             'id' => 'integer',
+            'is_consumable' => 'boolean',
+            'stock_quantity' => 'integer',
+            'min_stock_level' => 'integer',
         ];
     }
 
     public function workOrderRequiredMaterials(): HasMany
     {
         return $this->hasMany(WorkOrderRequiredMaterial::class);
-    }
-
-    public function purchaseOrderItems(): HasMany
-    {
-        return $this->hasMany(PurchaseOrderItem::class);
     }
 }

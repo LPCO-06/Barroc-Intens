@@ -7,22 +7,20 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CompanyFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     */
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'address' => fake()->word(),
+            'name' => fake()->company(),
+            'kvk_number' => fake()->numerify('########'),
+            'address' => fake()->streetAddress(),
             'postal_code' => fake()->postcode(),
             'city' => fake()->city(),
             'phone_number' => fake()->phoneNumber(),
-            'email' => fake()->safeEmail(),
-            'employee_count' => fake()->numberBetween(-10000, 10000),
-            'contact_person' => fake()->word(),
+            'email' => fake()->companyEmail(),
+            'employee_count' => fake()->numberBetween(5, 250),
+            'contact_person' => fake()->name(),
             'created_by' => User::factory(),
-            'created_by_id' => User::factory(),
+            'user_id' => User::factory(),
         ];
     }
 }

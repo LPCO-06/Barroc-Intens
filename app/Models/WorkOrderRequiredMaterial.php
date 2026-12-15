@@ -33,6 +33,8 @@ class WorkOrderRequiredMaterial extends Model
             'id' => 'integer',
             'work_order_id' => 'integer',
             'material_id' => 'integer',
+            'required_quantity' => 'integer',
+            'used_quantity' => 'integer',
         ];
     }
 

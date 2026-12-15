@@ -1,33 +1,35 @@
 models:
   User:
-    name: string
-    email: string unique
+    name: string:100
+    email: string:150 unique
     password: string
-    phone_number: string nullable
-    role: enum:Admin,HoofdMaintenance,Maintenance,Inkoop,Finance,Sales,Hoofdplanner
-    branch: string nullable
+    phone_number: string:20 nullable
+    role: enum:admin,hoofd_maintenance,maintenance,inkoop,finance,sales,hoofdplanner default:sales
+    branch: string:100 default:Breda
     is_active: boolean default:true
     relationships:
-      hasMany: Company, IntakeNote, Quote, WorkOrder, PlannerSchedule
+      hasMany: Company, IntakeNote, WorkOrder, PlannerSchedule, Notification
+      belongsToMany: WorkOrder
 
   Company:
-    name: string
-    address: string
-    postal_code: string
-    city: string
-    phone_number: string nullable
-    email: string nullable
-    employee_count: integer nullable
-    contact_person: string nullable
+    name: string:150
+    kvk_number: string:8 unique nullable
+    address: string:150
+    postal_code: string:7
+    city: string:100
+    phone_number: string:20
+    email: string:150
+    employee_count: unsignedInteger default:1
+    contact_person: string:100
     created_by: id foreign:users.id
     relationships:
-      belongsTo: User:created_by
+      belongsTo: User
       hasMany: IntakeNote, Quote, Invoice, MaintenanceRequest
 
   CoffeeMachine:
-    name: string
-    description: text nullable
-    specifications: text nullable
+    name: string:120
+    description: text
+    specifications: text
     price: decimal:10,2
     is_available: boolean default:true
     is_top_selling: boolean default:false
@@ -36,87 +38,68 @@ models:
       hasMany: IntakeNote, QuoteItem, MaintenanceRequest, ContactInquiry
 
   CoffeeBean:
-    name: string
-    roast_level: string
-    flavor_notes: string nullable
+    name: string:120
+    roast_level: enum:light,medium,medium_dark,dark default:medium
+    flavor_notes: string:255
     price_per_kg: decimal:8,2
     is_available: boolean default:true
     relationships:
       hasMany: IntakeNote, QuoteItem
 
   Material:
-    name: string
-    sku: string unique
-    unit: string
-    stock_quantity: integer default:0
-    min_stock_level: integer default:0
+    name: string:120
+    sku: string:20 unique
+    unit: enum:stuks,kg,liter,set default:stuks
+    is_consumable: boolean default:true
+    stock_quantity: unsignedInteger default:0
+    min_stock_level: unsignedInteger default:5
     relationships:
-      hasMany: WorkOrderRequiredMaterial, PurchaseOrderItem
-
-  PurchaseOrder:
-    order_number: string unique
-    supplier_name: string
-    ordered_by: id foreign:users.id
-    status: enum:concept,besteld,deels_ontvangen,ontvangen,geannuleerd default:concept
-    ordered_at: datetime nullable
-    expected_delivery_date: date nullable
-    received_at: datetime nullable
-    notes: text nullable
-    relationships:
-      belongsTo: User:ordered_by
-      hasMany: PurchaseOrderItem
-
-  PurchaseOrderItem:
-    purchase_order_id: id foreign
-    material_id: id foreign
-    quantity_ordered: integer
-    quantity_received: integer default:0
-    unit_price: decimal:10,2 nullable
-    relationships:
-      belongsTo: PurchaseOrder, Material
+      hasMany: WorkOrderRequiredMaterial
 
   IntakeNote:
     company_id: id foreign
-    sales_user_id: id foreign:users
-    employee_count: integer nullable
-    cups_per_day: integer nullable
-    desired_machine_count: integer default:1
-    recommended_machine_id: id foreign:coffee_machines nullable
-    preferred_bean_id: id foreign:coffee_beans nullable
+    sales_user_id: id foreign:users.id
+    cups_per_day: unsignedInteger default:0
+    desired_machine_count: unsignedInteger default:1
+    recommended_machine_id: id foreign:coffee_machines.id nullable
+    preferred_bean_id: id foreign:coffee_beans.id nullable
     wants_maintenance_contract: boolean default:false
-    maintenance_frequency: string nullable
+    maintenance_frequency: string:50 nullable
     notes: text nullable
     relationships:
-      belongsTo: Company, User:sales_user_id, CoffeeMachine:recommended_machine_id, CoffeeBean:preferred_bean_id
-      hasOne: Quote
+      belongsTo: Company, User, CoffeeMachine, CoffeeBean
+      hasMany: Quote
 
   Quote:
     company_id: id foreign
-    intake_id: id foreign:intake_notes nullable
+    intake_id: id foreign:intake_notes.id nullable
     created_by: id foreign:users.id
+    reviewed_by: id foreign:users.id nullable
     status: enum:concept,te_beoordelen,goedgekeurd,afgekeurd default:concept
-    contract_duration_months: integer default:12
+    rejection_reason: text nullable
+    contract_duration_months: unsignedInteger default:12
+    total_amount: decimal:10,2 default:0.00
     signed_digitally: boolean default:false
     signed_at: datetime nullable
     sent_at: datetime nullable
     relationships:
-      belongsTo: Company, IntakeNote:intake_id, User:created_by
+      belongsTo: Company, IntakeNote, User
       hasMany: QuoteItem, Invoice
 
   QuoteItem:
     quote_id: id foreign
-    machine_id: id foreign:coffee_machines nullable
-    bean_id: id foreign:coffee_beans nullable
-    description: string
-    quantity: integer default:1
+    machine_id: id foreign:coffee_machines.id nullable
+    bean_id: id foreign:coffee_beans.id nullable
+    description: string:255
+    quantity: unsignedInteger default:1
     unit_price: decimal:10,2
     relationships:
-      belongsTo: Quote, CoffeeMachine:machine_id, CoffeeBean:bean_id
+      belongsTo: Quote, CoffeeMachine, CoffeeBean
 
   Invoice:
-    quote_id: id foreign nullable
+    quote_id: id foreign
     company_id: id foreign
-    invoice_number: string unique
+    invoice_number: string:20 unique
     amount: decimal:10,2
     status: enum:concept,verzonden,betaald,herinnering,deurwaarder default:concept
     due_date: date
@@ -127,30 +110,31 @@ models:
 
   MaintenanceRequest:
     company_id: id foreign
-    machine_id: id foreign:coffee_machines nullable
-    request_type: enum:storing,herhaaldelijk_checkup,levering_apparaat,voorraad_op
-    department_location: string nullable
-    responsible_person: string nullable
-    priority: integer default:2
+    machine_id: id foreign:coffee_machines.id nullable
+    request_type: enum:storing,herhaaldelijk_checkup,levering_apparaat,voorraad_op default:storing
+    department_location: string:100 nullable
+    responsible_person: string:100 nullable
+    priority: unsignedTinyInteger default:2
     status: enum:nieuw,aanpak_ready,ingepland,afgerond default:nieuw
-    description: text nullable
+    description: text
     relationships:
-      belongsTo: Company, CoffeeMachine:machine_id
+      belongsTo: Company, CoffeeMachine
       hasMany: WorkOrder
 
   WorkOrder:
-    request_id: id foreign:maintenance_requests
-    lead_user_id: id foreign:users
-    scheduled_date: date nullable
-    scheduled_time: time nullable
-    delivery_device_count: integer default:0
+    request_id: id foreign:maintenance_requests.id
+    lead_user_id: id foreign:users.id
+    scheduled_date: date
+    scheduled_time: time
+    delivery_device_count: unsignedInteger default:0
     is_delivered: boolean default:false
     is_completed: boolean default:false
     notes: text nullable
     completed_at: datetime nullable
     relationships:
-      belongsTo: MaintenanceRequest:request_id, User:lead_user_id
-      hasMany: WorkOrderAssignee, WorkOrderRequiredMaterial, PlannerSchedule
+      belongsTo: MaintenanceRequest, User
+      belongsToMany: User
+      hasMany: WorkOrderRequiredMaterial, PlannerSchedule
 
   WorkOrderAssignee:
     work_order_id: id foreign
@@ -161,8 +145,8 @@ models:
   WorkOrderRequiredMaterial:
     work_order_id: id foreign
     material_id: id foreign
-    required_quantity: integer
-    used_quantity: integer default:0
+    required_quantity: unsignedInteger default:1
+    used_quantity: unsignedInteger default:0
     relationships:
       belongsTo: WorkOrder, Material
 
@@ -172,31 +156,159 @@ models:
     schedule_date: date
     start_time: time
     end_time: time
-    maintenance_method: string nullable
+    maintenance_method: string:100 nullable
     schedule_type: enum:taak,beschikbaarheid,werkdag_aanpassing,vakantie default:taak
-    approval_status: enum:goedgekeurd,in_behandeling,afgekeurd default:in_behandeling
+    approval_status: enum:goedgekeurd,in_behandeling,afgekeurd default:goedgekeurd
     approved_by: id foreign:users.id nullable
     relationships:
-      belongsTo: User, WorkOrder, User:approved_by
+      belongsTo: User, WorkOrder
 
   ContactInquiry:
-    company_name: string
-    contact_name: string
-    email: string
-    phone_number: string nullable
-    interested_machine_id: id foreign:coffee_machines nullable
+    company_name: string:150
+    contact_name: string:100
+    email: string:150
+    phone_number: string:20 nullable
+    interested_machine_id: id foreign:coffee_machines.id nullable
     message: text
     confirmation_sent: boolean default:false
     relationships:
-      belongsTo: CoffeeMachine:interested_machine_id
+      belongsTo: CoffeeMachine
 
   Notification:
     user_id: id foreign
-    type: string
-    title: string
+    type: string:50
+    title: string:150
     message: text
-    related_type: string nullable
-    related_id: unsignedBigInteger nullable
     read_at: datetime nullable
     relationships:
       belongsTo: User
+
+controllers:
+  Catalog:
+    index:
+      query: where:is_available
+      render: catalog.index with:coffeeMachines
+    show:
+      render: catalog.show with:coffeeMachine
+
+  ContactInquiry:
+    create:
+      render: contact.create with:coffeeMachines
+    store:
+      validate: company_name, contact_name, email, phone_number, interested_machine_id, message
+      save: contactInquiry
+      flash: contactInquiry.company_name
+      redirect: Catalog.index
+
+  Admin\Dashboard:
+    index:
+      render: admin.dashboard
+
+  Admin\User:
+    index:
+      query: all:users
+      render: admin.users.index with:users
+    edit:
+      render: admin.users.edit with:user
+    update:
+      validate: name, email, phone_number, role, branch, is_active
+      update: user
+      redirect: Admin\User.index
+
+  Sales\Company:
+    index:
+      query: all:companies
+      render: sales.companies.index with:companies
+    create:
+      render: sales.companies.create
+    store:
+      validate: name, kvk_number, address, postal_code, city, phone_number, email, employee_count, contact_person
+      save: company
+      flash: company.name
+      redirect: Sales\Company.show
+    show:
+      render: sales.companies.show with:company
+
+  Sales\IntakeNote:
+    create:
+      render: sales.intakes.create with:company,coffeeMachines,coffeeBeans
+    store:
+      validate: company_id, cups_per_day, desired_machine_count, recommended_machine_id, preferred_bean_id, wants_maintenance_contract, maintenance_frequency, notes
+      save: intakeNote
+      redirect: Sales\Company.show
+
+  Sales\Quote:
+    create:
+      render: sales.quotes.create with:company,coffeeMachines,coffeeBeans
+    store:
+      validate: company_id, intake_id, contract_duration_months, total_amount
+      save: quote
+      redirect: Sales\Quote.show
+    show:
+      render: sales.quotes.show with:quote
+
+  Finance\QuoteReview:
+    index:
+      query: where:status:te_beoordelen
+      render: finance.quotes.index with:quotes
+    update:
+      validate: status, rejection_reason
+      update: quote
+      redirect: Finance\QuoteReview.index
+
+  Finance\Invoice:
+    index:
+      query: all:invoices
+      render: finance.invoices.index with:invoices
+    store:
+      validate: quote_id, company_id, invoice_number, amount, due_date
+      save: invoice
+      redirect: Finance\Invoice.index
+    update:
+      validate: status, paid_at
+      update: invoice
+      redirect: Finance\Invoice.index
+
+  Inkoop\Material:
+    index:
+      query: all:materials
+      render: inkoop.materials.index with:materials
+    update:
+      validate: stock_quantity, min_stock_level
+      update: material
+      redirect: Inkoop\Material.index
+
+  Maintenance\HeadRequest:
+    index:
+      query: all:maintenanceRequests
+      render: maintenance.head.requests.index with:maintenanceRequests
+    edit:
+      render: maintenance.head.requests.edit with:maintenanceRequest,users,materials
+    update:
+      validate: status, priority
+      update: maintenanceRequest
+      redirect: Maintenance\HeadRequest.index
+
+  Maintenance\WorkOrder:
+    index:
+      query: all:workOrders
+      render: maintenance.tablet.workorders.index with:workOrders
+    show:
+      render: maintenance.tablet.workorders.show with:workOrder
+    update:
+      validate: is_delivered, is_completed, notes
+      update: workOrder
+      redirect: Maintenance\WorkOrder.index
+
+  Planner\Schedule:
+    index:
+      query: all:plannerSchedules
+      render: planner.schedules.index with:plannerSchedules
+    store:
+      validate: user_id, work_order_id, schedule_date, start_time, end_time, maintenance_method, schedule_type
+      save: plannerSchedule
+      redirect: Planner\Schedule.index
+    update:
+      validate: schedule_date, start_time, end_time, approval_status
+      update: plannerSchedule
+      redirect: Planner\Schedule.index
