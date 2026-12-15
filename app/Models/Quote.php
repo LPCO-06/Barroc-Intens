@@ -64,16 +64,6 @@ class Quote extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function intake(): BelongsTo
-    {
-        return $this->belongsTo(IntakeNote::class);
-    }
-
-    public function createdBy(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
     public function quoteItems(): HasMany
     {
         return $this->hasMany(QuoteItem::class);

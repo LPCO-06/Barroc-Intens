@@ -52,17 +52,7 @@ class WorkOrder extends Model
 
     public function request(): BelongsTo
     {
-        return $this->belongsTo(MaintenanceRequest::class);
-    }
-
-    public function leadUser(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function request(): BelongsTo
-    {
-        return $this->belongsTo(MaintenanceRequest::class);
+        return $this->belongsTo(MaintenanceRequest::class, 'request_id');
     }
 
     public function leadUser(): BelongsTo

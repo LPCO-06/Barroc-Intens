@@ -53,13 +53,8 @@ class MaintenanceRequest extends Model
         return $this->belongsTo(CoffeeMachine::class);
     }
 
-    public function machine(): BelongsTo
-    {
-        return $this->belongsTo(CoffeeMachine::class);
-    }
-
     public function workOrders(): HasMany
     {
-        return $this->hasMany(WorkOrder::class);
+        return $this->hasMany(WorkOrder::class, 'request_id');
     }
 }
