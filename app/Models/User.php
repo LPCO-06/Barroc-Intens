@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class User extends Model
+class User extends Model implements FilamentUser
 {
     use HasFactory;
 
@@ -45,6 +47,7 @@ class User extends Model
         return [
             'id' => 'integer',
             'is_active' => 'boolean',
+            'password' => 'hashed',
         ];
     }
 
@@ -76,5 +79,10 @@ class User extends Model
     public function assignedWorkOrders(): BelongsToMany
     {
         return $this->belongsToMany(WorkOrder::class);
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return true;
     }
 }
